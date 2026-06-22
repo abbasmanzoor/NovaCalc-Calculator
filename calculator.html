@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NovaCalc – Premium Calculator</title>
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries">
+    </script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-surface": "#dce4e5",
+                        "primary": "#dbfcff",
+                        "tertiary": "#f7f4ff",
+                        "secondary": "#ecb2ff",
+                        "on-secondary-fixed": "#320047",
+                        "on-tertiary-container": "#5b5a84",
+                        "tertiary-container": "#d7d5ff",
+                        "on-tertiary": "#2c2c53",
+                        "inverse-primary": "#006970",
+                        "on-secondary": "#520071",
+                        "surface-dim": "#0d1515",
+                        "surface-container-lowest": "#080f10",
+                        "error-container": "#93000a",
+                        "outline-variant": "#3b494b",
+                        "secondary-fixed": "#f8d8ff",
+                        "outline": "#849495",
+                        "surface-variant": "#2e3637",
+                        "on-tertiary-fixed": "#17173d",
+                        "surface-tint": "#00dbe9",
+                        "on-primary": "#00363a",
+                        "secondary-container": "#cf5cff",
+                        "tertiary-fixed-dim": "#c3c2f2",
+                        "primary-fixed-dim": "#00dbe9",
+                        "on-primary-container": "#006970",
+                        "on-secondary-container": "#480063",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#002022",
+                        "surface-container-highest": "#2e3637",
+                        "surface-bright": "#333b3b",
+                        "on-surface": "#dce4e5",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#43436b",
+                        "on-background": "#dce4e5",
+                        "surface-container": "#192122",
+                        "surface": "#0d1515",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "primary-container": "#00f0ff",
+                        "secondary-fixed-dim": "#ecb2ff",
+                        "inverse-on-surface": "#2a3233",
+                        "background": "#0d1515",
+                        "on-surface-variant": "#b9cacb",
+                        "on-error": "#690005",
+                        "surface-container-low": "#151d1e",
+                        "surface-container-high": "#232b2c",
+                        "on-primary-fixed-variant": "#004f54",
+                        "tertiary-fixed": "#e2dfff",
+                        "primary-fixed": "#7df4ff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "12px",
+                        "base": "8px",
+                        "stack-lg": "48px",
+                        "gutter": "24px",
+                        "container-padding": "32px",
+                        "stack-md": "24px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "display-lg": ["64px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }]
+                    },
+                    animation: {
+                        float: "float 6s ease-in-out infinite",
+                        "card-entrance": "card-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                        "slide-in": "slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                        "fade-in": "fade-in 0.25s ease forwards"
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-20px)" }
+                        },
+                        "card-entrance": {
+                            "0%": { opacity: 0, transform: "translateY(40px) scale(0.95)" },
+                            "100%": { opacity: 1, transform: "translateY(0) scale(1)" }
+                        },
+                        "slide-in": {
+                            "0%": { opacity: 0, transform: "translateX(20px)" },
+                            "100%": { opacity: 1, transform: "translateX(0)" }
+                        },
+                        "fade-in": {
+                            "0%": { opacity: 0 },
+                            "100%": { opacity: 1 }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ── Reset & base ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1515;
+            color: #dce4e5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* ── Light mode overrides ── */
+        body.light {
+            background: #f5f7f8;
+            color: #1a2425;
+        }
+
+        body.light .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.45) 100%);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        body.light .concave-input {
+            background: rgba(0, 0, 0, 0.06);
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        body.light .btn-calc {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border-color: rgba(0, 0, 0, 0.06) !important;
+            color: #1a2425 !important;
+        }
+
+        body.light .btn-calc:hover {
+            background: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        body.light .btn-calc[data-operator] {
+            background: rgba(207, 92, 255, 0.15) !important;
+            border-color: rgba(207, 92, 255, 0.25) !important;
+            color: #520071 !important;
+        }
+
+        body.light .btn-calc[data-operator]:hover {
+            background: rgba(207, 92, 255, 0.25) !important;
+        }
+
+        body.light .btn-calc[data-action="clear"] {
+            color: #b00020 !important;
+        }
+
+        body.light .btn-calc[data-action="calculate"] {
+            background: linear-gradient(135deg, #00dbe9, #006970) !important;
+            color: #fff !important;
+        }
+
+        body.light .navbar {
+            background: rgba(255, 255, 255, 0.7) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+        }
+
+        body.light .nav-link {
+            color: rgba(26, 36, 37, 0.6) !important;
+        }
+
+        body.light .nav-link:hover {
+            color: #006970 !important;
+        }
+
+        body.light .nav-link.active {
+            color: #006970 !important;
+        }
+
+        body.light .nav-link.active::after {
+            background: #006970 !important;
+        }
+
+        body.light .brand {
+            color: #006970 !important;
+        }
+
+        body.light .icon-btn {
+            color: rgba(26, 36, 37, 0.5) !important;
+        }
+
+        body.light .icon-btn:hover {
+            color: #006970 !important;
+            background: rgba(0, 0, 0, 0.04) !important;
+        }
+
+        body.light .panel-title {
+            color: #1a2425 !important;
+        }
+
+        body.light .panel-item {
+            color: #2a3637 !important;
+            border-color: rgba(0, 0, 0, 0.06) !important;
+        }
+
+        body.light .panel-item:hover {
+            background: rgba(0, 0, 0, 0.04) !important;
+        }
+
+        body.light .panel-close {
+            color: rgba(26, 36, 37, 0.4) !important;
+        }
+
+        body.light .panel-close:hover {
+            color: #1a2425 !important;
+        }
+
+        body.light .panel-content {
+            background: rgba(245, 247, 248, 0.96) !important;
+            border-color: rgba(0, 0, 0, 0.06) !important;
+        }
+
+        body.light .history-entry {
+            border-color: rgba(0, 0, 0, 0.06) !important;
+        }
+
+        body.light .history-entry .expression {
+            color: #1a2425 !important;
+        }
+
+        body.light .history-entry .result {
+            color: #006970 !important;
+        }
+
+        body.light .constant-btn {
+            background: rgba(0, 0, 0, 0.04) !important;
+            border-color: rgba(0, 0, 0, 0.06) !important;
+            color: #1a2425 !important;
+        }
+
+        body.light .constant-btn:hover {
+            background: rgba(0, 0, 0, 0.08) !important;
+            border-color: rgba(0, 109, 112, 0.2) !important;
+        }
+
+        body.light .constant-btn .value {
+            color: #006970 !important;
+        }
+
+        body.light .setting-row {
+            border-color: rgba(0, 0, 0, 0.06) !important;
+        }
+
+        body.light .setting-label {
+            color: #1a2425 !important;
+        }
+
+        body.light .setting-desc {
+            color: rgba(26, 36, 37, 0.5) !important;
+        }
+
+        body.light .theme-toggle-btn {
+            background: rgba(0, 0, 0, 0.06) !important;
+            color: #1a2425 !important;
+        }
+
+        body.light .theme-toggle-btn.active {
+            background: #006970 !important;
+            color: #fff !important;
+        }
+
+        body.light .kbd-hint {
+            color: rgba(26, 36, 37, 0.2) !important;
+        }
+
+        body.light .display-text {
+            color: #00363a !important;
+        }
+
+        body.light .prev-text {
+            color: rgba(26, 36, 37, 0.5) !important;
+        }
+
+        body.light .modal-overlay {
+            background: rgba(0, 0, 0, 0.3) !important;
+        }
+
+        body.light .modal-content {
+            background: #f5f7f8 !important;
+            color: #1a2425 !important;
+        }
+
+        body.light .modal-content .panel-title {
+            color: #1a2425 !important;
+        }
+
+        body.light .modal-content .panel-close {
+            color: rgba(26, 36, 37, 0.4) !important;
+        }
+
+        body.light .modal-content .panel-close:hover {
+            color: #1a2425 !important;
+        }
+
+        body.light .empty-state {
+            color: rgba(26, 36, 37, 0.3) !important;
+        }
+
+        body.light .toggle-track {
+            background: rgba(0, 0, 0, 0.15) !important;
+        }
+
+        body.light .toggle-track.active {
+            background: #006970 !important;
+        }
+
+        body.light .toggle-thumb {
+            background: #fff !important;
+        }
+
+        body.light .history-entry .time {
+            color: rgba(26, 36, 37, 0.25) !important;
+        }
+
+        body.light .section-label {
+            color: #1a2425 !important;
+        }
+
+        body.light .constants-section-title {
+            color: #1a2425 !important;
+        }
+
+        body.light .constants-section-desc {
+            color: rgba(26, 36, 37, 0.4) !important;
+        }
+
+        /* ── Glass / Neo styles ── */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concave-input {
+            background: rgba(0, 0, 0, 0.35);
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .calc-display-text {
+            word-break: break-all;
+            line-height: 1.2;
+            min-height: 3.2rem;
+            transition: font-size 0.15s ease, color 0.3s ease;
+        }
+
+        /* ── Button styles ── */
+        .btn-calc {
+            transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: #dce4e5;
+            font-weight: 500;
+        }
+
+        .btn-calc:active {
+            transform: scale(0.93);
+        }
+
+        .btn-calc .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            animation: rippleAnim 0.5s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .btn-calc[data-operator] {
+            background: rgba(207, 92, 255, 0.12);
+            border-color: rgba(207, 92, 255, 0.2);
+            color: #ecb2ff;
+        }
+
+        .btn-calc[data-operator]:hover {
+            background: rgba(207, 92, 255, 0.22);
+        }
+
+        .btn-calc[data-action="clear"] {
+            color: #ffb4ab;
+        }
+
+        .btn-calc[data-action="clear"]:hover {
+            background: rgba(255, 180, 171, 0.1);
+            border-color: rgba(255, 180, 171, 0.25);
+        }
+
+        .btn-calc[data-action="calculate"] {
+            background: linear-gradient(135deg, #00f0ff, #006970);
+            color: #00363a;
+            border: none;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-calc[data-action="calculate"]:hover {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        .btn-calc[data-number]:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-link {
+            color: rgba(220, 228, 229, 0.5);
+            transition: color 0.2s ease;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #dbfcff;
+        }
+
+        .nav-link.active {
+            color: #dbfcff;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00dbe9;
+            border-radius: 2px;
+        }
+
+        .brand {
+            color: #dbfcff;
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn {
+            color: rgba(220, 228, 229, 0.4);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            color: #dbfcff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* ── Panels / Modals ── */
+        .panel-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .panel-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .panel-content {
+            background: rgba(13, 21, 21, 0.95);
+            backdrop-filter: blur(24px);
+            border-radius: 28px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 80vh;
+            padding: 28px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .panel-overlay.open .panel-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .panel-title {
+            font-family: 'Hanken Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 22px;
+            color: #dce4e5;
+            letter-spacing: -0.01em;
+        }
+
+        .panel-close {
+            color: rgba(220, 228, 229, 0.3);
+            transition: color 0.2s ease;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .panel-close:hover {
+            color: #dce4e5;
+        }
+
+        .history-entry {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: background 0.15s ease;
+            cursor: default;
+        }
+
+        .history-entry:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .history-entry .expression {
+            font-size: 14px;
+            color: rgba(220, 228, 229, 0.6);
+            font-weight: 400;
+        }
+
+        .history-entry .result {
+            font-size: 18px;
+            color: #dbfcff;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .history-entry .time {
+            font-size: 10px;
+            color: rgba(220, 228, 229, 0.2);
+            font-weight: 400;
+        }
+
+        .constant-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #dce4e5;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        .constant-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: rgba(0, 219, 233, 0.2);
+        }
+
+        .constant-btn .name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .constant-btn .value {
+            font-size: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #dbfcff;
+        }
+
+        .constant-btn .symbol {
+            font-size: 20px;
+            opacity: 0.6;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: #dce4e5;
+        }
+
+        .setting-desc {
+            font-size: 12px;
+            color: rgba(220, 228, 229, 0.3);
+            margin-top: 2px;
+        }
+
+        .toggle-track {
+            width: 48px;
+            height: 28px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.25s ease;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle-track.active {
+            background: #00dbe9;
+        }
+
+        .toggle-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #dce4e5;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.25s ease, background 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-track.active .toggle-thumb {
+            transform: translateX(20px);
+            background: #fff;
+        }
+
+        .theme-toggle-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(220, 228, 229, 0.5);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .theme-toggle-btn.active {
+            background: #00dbe9;
+            color: #00363a;
+            border-color: #00dbe9;
+        }
+
+        .theme-toggle-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 0;
+            color: rgba(220, 228, 229, 0.2);
+            font-size: 14px;
+        }
+
+        .empty-state .material-symbols-outlined {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* ── Constants section inside settings ── */
+        .constants-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #dce4e5;
+            letter-spacing: -0.01em;
+            margin-top: 8px;
+        }
+
+        .constants-section-desc {
+            font-size: 12px;
+            color: rgba(220, 228, 229, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #dce4e5;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 8px;
+        }
+
+        /* ── Responsive tweaks ── */
+        @media (max-width: 480px) {
+            .panel-content {
+                padding: 20px 16px;
+                max-height: 85vh;
+                border-radius: 20px;
+            }
+
+            .panel-title {
+                font-size: 18px;
+            }
+
+            .constant-btn {
+                padding: 12px 14px;
+            }
+
+            .constant-btn .value {
+                font-size: 14px;
+            }
+
+            .history-entry .result {
+                font-size: 16px;
+            }
+
+            .nav-link {
+                font-size: 11px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .icon-btn .material-symbols-outlined {
+                font-size: 20px;
+            }
+
+            .setting-row {
+                padding: 12px 0;
+            }
+
+            .setting-label {
+                font-size: 14px;
+            }
+
+            .theme-toggle-btn {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .glass-panel {
+                padding: 14px !important;
+            }
+
+            .btn-calc {
+                height: 50px !important;
+                font-size: 20px !important;
+            }
+
+            .concave-input {
+                min-height: 110px !important;
+                padding: 14px !important;
+            }
+
+            .calc-display-text {
+                font-size: 28px !important;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .glass-panel {
+                max-width: 460px !important;
+            }
+
+            .btn-calc {
+                height: 62px !important;
+                font-size: 24px !important;
+            }
+
+            .concave-input {
+                min-height: 140px !important;
+            }
+
+            .calc-display-text {
+                font-size: 40px !important;
+            }
+        }
+
+        .kbd-hint {
+            font-size: 10px;
+            opacity: 0.2;
+            letter-spacing: 0.04em;
+            font-weight: 400;
+        }
+
+        /* smooth transitions for theme */
+        .theme-transition * {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+        }
+
+        /* Toast notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 200;
+            background: rgba(13, 21, 21, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 14px 28px;
+            color: #dce4e5;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        body.light .toast-notification {
+            background: rgba(245, 247, 248, 0.95);
+            color: #1a2425;
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+
+        .toast-notification .material-symbols-outlined {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Ambient Orbs ─── -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-primary/10 rounded-full blur-[140px] mix-blend-screen animate-float" style="animation-delay:0s;"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-secondary/10 rounded-full blur-[160px] mix-blend-screen animate-float" style="animation-delay:-3s;"></div>
+        <div class="absolute top-[40%] left-[55%] w-[30vw] h-[30vw] bg-primary-container/6 rounded-full blur-[120px] mix-blend-screen animate-float" style="animation-delay:-1.5s;"></div>
+    </div>
+
+    <!-- ─── Toast Notification ─── -->
+    <div id="toast" class="toast-notification">
+        <span class="material-symbols-outlined">info</span>
+        <span id="toastMessage">Wallet feature coming soon</span>
+    </div>
+
+    <!-- ─── Navbar ─── -->
+    <header class="navbar fixed top-0 w-full z-50">
+        <div class="flex justify-between items-center w-full px-4 sm:px-6 md:px-8 py-3 max-w-7xl mx-auto">
+            <div class="brand text-xl sm:text-2xl tracking-tighter flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-[24px] sm:text-[28px]">calculate</span>
+                NovaCalc
+            </div>
+
+            <!-- Nav links - center -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8">
+                <span class="nav-link active" data-panel="history">History</span>
+                <span class="nav-link" data-panel="constants">Constants</span>
+                <span class="nav-link" data-panel="settings">Settings</span>
+            </nav>
+
+            <!-- Right icons + mobile menu -->
+            <div class="flex items-center gap-1 sm:gap-2">
+                <!-- Mobile nav trigger -->
+                <button id="mobileMenuBtn" class="md:hidden icon-btn" aria-label="Menu">
+                    <span class="material-symbols-outlined text-[22px]">menu</span>
+                </button>
+
+                <button id="walletBtn" class="icon-btn" aria-label="Wallet">
+                    <span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+                </button>
+                <button id="settingsIconBtn" class="icon-btn" aria-label="Settings">
+                    <span class="material-symbols-outlined text-[22px]">settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile nav dropdown -->
+        <div id="mobileNav" class="md:hidden bg-surface/95 backdrop-blur-xl border-b border-white/5 px-4 py-3 hidden">
+            <div class="flex flex-col gap-3">
+                <span class="nav-link active text-base" data-panel="history">History</span>
+                <span class="nav-link text-base" data-panel="constants">Constants</span>
+                <span class="nav-link text-base" data-panel="settings">Settings</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Main ─── -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 pt-[72px] pb-6">
+        <div class="glass-panel w-full max-w-[420px] rounded-[32px] p-5 sm:p-7 animate-card-entrance relative z-10">
+
+            <!-- ─── Display ─── -->
+            <div class="concave-input rounded-2xl p-4 sm:p-5 mb-5 flex flex-col items-end justify-end min-h-[130px] sm:min-h-[150px] border border-white/5 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+                <div class="prev-text text-on-surface-variant font-label-sm text-label-sm mb-1 min-h-[18px] tracking-[0.12em] font-medium" id="previous-operand"></div>
+                <div class="display-text text-primary font-headline-lg-mobile sm:font-headline-lg text-[32px] sm:text-[44px] font-bold calc-display-text tracking-tight w-full text-right" id="current-operand">0</div>
+                <div class="absolute bottom-1.5 right-3 kbd-hint select-none hidden sm:block">⌨️</div>
+            </div>
+
+            <!-- ─── Keypad ─── -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+
+                <!-- Row 1 -->
+                <button class="btn-calc col-span-2 h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[20px] sm:text-[26px] flex items-center justify-center" data-action="clear">C</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[20px] sm:text-[26px] flex items-center justify-center" data-action="delete">
+                    <span class="material-symbols-outlined text-[22px] sm:text-[26px]">backspace</span>
+                </button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[22px] sm:text-[28px] flex items-center justify-center" data-operator="÷">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="7">7</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="8">8</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="9">9</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[22px] sm:text-[28px] flex items-center justify-center" data-operator="×">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="4">4</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="5">5</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="6">6</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[22px] sm:text-[28px] flex items-center justify-center" data-operator="−">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="1">1</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="2">2</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="3">3</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[22px] sm:text-[28px] flex items-center justify-center" data-operator="+">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn-calc col-span-2 h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number="0">0</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-number=".">.</button>
+                <button class="btn-calc h-14 sm:h-16 rounded-xl sm:rounded-2xl text-[24px] sm:text-[30px] flex items-center justify-center" data-action="calculate">=</button>
+
+            </div>
+
+            <!-- ─── Footer hint ─── -->
+            <div class="mt-3 text-center kbd-hint select-none text-[9px] sm:text-[10px] tracking-[0.1em]">
+                ⌨️ keyboard · ESC clear · ⌫ backspace · Enter =
+            </div>
+        </div>
+    </main>
+
+    <!-- ─── PANEL: History ─── -->
+    <div id="historyPanel" class="panel-overlay">
+        <div class="panel-content">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="panel-title flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[24px]">history</span>
+                    History
+                </h2>
+                <div class="flex items-center gap-2">
+                    <button id="clearHistoryBtn" class="text-xs text-on-surface-variant/30 hover:text-error transition-colors px-2 py-1 rounded-lg bg-white/5 hover:bg-error/10" style="display:none;">Clear all</button>
+                    <button class="panel-close" data-panel="history">
+                        <span class="material-symbols-outlined text-[24px]">close</span>
+                    </button>
+                </div>
+            </div>
+            <div id="historyList" class="space-y-1 max-h-[400px] overflow-y-auto pr-1">
+                <div class="empty-state">
+                    <span class="material-symbols-outlined">history</span>
+                    <p>No calculations yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── PANEL: Constants ─── -->
+    <div id="constantsPanel" class="panel-overlay">
+        <div class="panel-content">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="panel-title flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[24px]">science</span>
+                    Constants
+                </h2>
+                <button class="panel-close" data-panel="constants">
+                    <span class="material-symbols-outlined text-[24px]">close</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[400px] overflow-y-auto pr-1" id="constantsGrid">
+                <!-- rendered by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── PANEL: Settings (with Constants integrated) ─── -->
+    <div id="settingsPanel" class="panel-overlay">
+        <div class="panel-content">
+            <div class="flex justify-between items-center mb-5">
+                <h2 class="panel-title flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[24px]">settings</span>
+                    Settings
+                </h2>
+                <button class="panel-close" data-panel="settings">
+                    <span class="material-symbols-outlined text-[24px]">close</span>
+                </button>
+            </div>
+            <div class="space-y-1 max-h-[400px] overflow-y-auto pr-1">
+
+                <!-- Theme -->
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-label">Theme</div>
+                        <div class="setting-desc">Switch between light and dark mode</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button class="theme-toggle-btn active" data-theme="dark">🌙 Dark</button>
+                        <button class="theme-toggle-btn" data-theme="light">☀️ Light</button>
+                    </div>
+                </div>
+
+                <!-- Auto-clear -->
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-label">Auto-clear after result</div>
+                        <div class="setting-desc">Clear display after pressing equals</div>
+                    </div>
+                    <div class="toggle-track active" id="autoClearToggle">
+                        <div class="toggle-thumb"></div>
+                    </div>
+                </div>
+
+                <!-- Sound feedback -->
+                <div class="setting-row">
+                    <div>
+                        <div class="setting-label">Sound feedback</div>
+                        <div class="setting-desc">Play a click sound on button press</div>
+                    </div>
+                    <div class="toggle-track" id="soundToggle">
+                        <div class="toggle-thumb"></div>
+                    </div>
+                </div>
+
+                <!-- ─── Constants Section (integrated) ─── -->
+                <div class="section-label">Constants</div>
+                <div class="constants-section-desc">Tap any constant to insert its value</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1 max-h-[200px] overflow-y-auto pr-1" id="settingsConstantsGrid">
+                    <!-- rendered by JS -->
+                </div>
+
+                <!-- About -->
+                <div class="setting-row" style="border-bottom:none; margin-top:6px;">
+                    <div>
+                        <div class="setting-label">About</div>
+                        <div class="setting-desc">NovaCalc v2.1 · Premium Calculator</div>
+                    </div>
+                    <span class="text-on-surface-variant/20 text-xs">© 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ─── Calculator Logic ─── -->
+    <script>
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Calculator Class
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        class Calculator {
+            constructor(prevEl, currEl) {
+                this.prevEl = prevEl;
+                this.currEl = currEl;
+                this.history = [];
+                this.autoClear = true;
+                this.soundEnabled = false;
+                this.clear();
+                this.loadState();
+            }
+
+            clear() {
+                this.current = '0';
+                this.previous = '';
+                this.operation = undefined;
+                this.shouldReset = false;
+                this.lastResult = null;
+            }
+
+            delete() {
+                if (this.current === 'Error') {
+                    this.clear();
+                    return;
+                }
+                if (this.current === '0' || this.current.length === 1) {
+                    this.current = '0';
+                    return;
+                }
+                this.current = this.current.slice(0, -1);
+            }
+
+            appendNumber(num) {
+                if (this.current === 'Error') {
+                    this.clear();
+                }
+                if (this.shouldReset) {
+                    this.current = '';
+                    this.shouldReset = false;
+                }
+                if (num === '.' && this.current.includes('.')) return;
+                if (this.current === '0' && num !== '.') {
+                    this.current = num;
+                } else {
+                    this.current += num;
+                }
+            }
+
+            chooseOperation(op) {
+                if (this.current === 'Error') return;
+                if (this.current === '' && this.previous === '') return;
+
+                if (this.previous !== '' && this.current !== '') {
+                    this.compute();
+                }
+
+                const map = { '÷': '/', '×': '*', '−': '-', '+': '+' };
+                this.operation = map[op] || op;
+
+                if (this.current === '') return;
+
+                this.previous = this.current;
+                this.current = '';
+                this.shouldReset = false;
+            }
+
+            compute() {
+                if (this.current === 'Error') return;
+                const a = parseFloat(this.previous);
+                const b = parseFloat(this.current);
+
+                if (isNaN(a) || isNaN(b)) return;
+
+                let result;
+                let opSymbol = this.operation;
+                switch (this.operation) {
+                    case '+':
+                        result = a + b;
+                        break;
+                    case '-':
+                        result = a - b;
+                        break;
+                    case '*':
+                        result = a * b;
+                        break;
+                    case '/':
+                        if (b === 0) {
+                            this.current = 'Error';
+                            this.previous = '';
+                            this.operation = undefined;
+                            return;
+                        }
+                        result = a / b;
+                        break;
+                    default:
+                        return;
+                }
+
+                result = Math.round(result * 1e10) / 1e10;
+
+                const expr = `${this.formatDisplay(String(a))} ${opSymbol} ${this.formatDisplay(String(b))}`;
+                const resultStr = String(result);
+
+                this.addHistory(expr, resultStr);
+
+                this.current = resultStr;
+                this.previous = '';
+                this.operation = undefined;
+                this.shouldReset = this.autoClear;
+
+                this.lastResult = result;
+            }
+
+            addHistory(expression, result) {
+                this.history.unshift({
+                    expression: expression,
+                    result: result,
+                    timestamp: new Date().toLocaleString()
+                });
+                if (this.history.length > 50) this.history.pop();
+                this.saveState();
+                renderHistory();
+            }
+
+            clearHistory() {
+                this.history = [];
+                this.saveState();
+                renderHistory();
+            }
+
+            formatDisplay(num) {
+                if (num === 'Error') return 'Error';
+                if (num === '') return '';
+                const parts = num.split('.');
+                const intPart = parts[0];
+                const decPart = parts[1] || '';
+                const formatted = Number(intPart).toLocaleString('en-US', { maximumFractionDigits: 0 });
+                return decPart ? `${formatted}.${decPart}` : formatted;
+            }
+
+            updateDisplay() {
+                let display = this.current;
+                if (display === 'Error') {
+                    this.currEl.textContent = 'Error';
+                } else {
+                    this.currEl.textContent = this.formatDisplay(display) || '0';
+                }
+
+                if (this.operation && this.previous !== '') {
+                    const opMap = { '/': '÷', '*': '×', '-': '−', '+': '+' };
+                    const sym = opMap[this.operation] || this.operation;
+                    this.prevEl.textContent = `${this.formatDisplay(this.previous)} ${sym}`;
+                } else {
+                    this.prevEl.textContent = '';
+                }
+
+                const len = this.currEl.textContent.length;
+                if (len > 14) {
+                    this.currEl.style.fontSize = '22px';
+                } else if (len > 10) {
+                    this.currEl.style.fontSize = '28px';
+                } else {
+                    this.currEl.style.fontSize = '';
+                }
+            }
+
+            // ── Persistence ──
+            saveState() {
+                try {
+                    localStorage.setItem('novacalc_history', JSON.stringify(this.history));
+                    localStorage.setItem('novacalc_autoclear', JSON.stringify(this.autoClear));
+                    localStorage.setItem('novacalc_sound', JSON.stringify(this.soundEnabled));
+                } catch (e) {}
+            }
+
+            loadState() {
+                try {
+                    const h = localStorage.getItem('novacalc_history');
+                    if (h) this.history = JSON.parse(h);
+                    const ac = localStorage.getItem('novacalc_autoclear');
+                    if (ac !== null) this.autoClear = JSON.parse(ac);
+                    const s = localStorage.getItem('novacalc_sound');
+                    if (s !== null) this.soundEnabled = JSON.parse(s);
+                } catch (e) {}
+            }
+        }
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  DOM refs
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const prevEl = document.getElementById('previous-operand');
+        const currEl = document.getElementById('current-operand');
+        const calc = new Calculator(prevEl, currEl);
+
+        const numBtns = document.querySelectorAll('[data-number]');
+        const opBtns = document.querySelectorAll('[data-operator]');
+        const eqBtn = document.querySelector('[data-action="calculate"]');
+        const clearBtn = document.querySelector('[data-action="clear"]');
+        const delBtn = document.querySelector('[data-action="delete"]');
+
+        const historyPanel = document.getElementById('historyPanel');
+        const constantsPanel = document.getElementById('constantsPanel');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const historyList = document.getElementById('historyList');
+        const constantsGrid = document.getElementById('constantsGrid');
+        const settingsConstantsGrid = document.getElementById('settingsConstantsGrid');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+        const autoClearToggle = document.getElementById('autoClearToggle');
+        const soundToggle = document.getElementById('soundToggle');
+        const themeBtns = document.querySelectorAll('.theme-toggle-btn');
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimer = null;
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Constants data
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        const CONSTANTS = [
+            { name: 'Pi', symbol: 'π', value: '3.14159265359' },
+            { name: 'Euler\'s Number', symbol: 'e', value: '2.71828182846' },
+            { name: 'Golden Ratio', symbol: 'φ', value: '1.61803398875' },
+            { name: 'Square Root of 2', symbol: '√2', value: '1.41421356237' },
+            { name: 'Speed of Light', symbol: 'c', value: '299792458' },
+            { name: 'Planck\'s Constant', symbol: 'h', value: '6.62607015e-34' },
+            { name: 'Avogadro\'s Number', symbol: 'Nₐ', value: '6.02214076e23' },
+            { name: 'Boltzmann Constant', symbol: 'k', value: '1.380649e-23' },
+            { name: 'Gravitational Constant', symbol: 'G', value: '6.67430e-11' },
+            { name: 'Electron Mass', symbol: 'mₑ', value: '9.1093837e-31' },
+        ];
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Toast system
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function showToast(msg, icon = 'info') {
+            toastMessage.textContent = msg;
+            const iconEl = toast.querySelector('.material-symbols-outlined');
+            if (iconEl) iconEl.textContent = icon;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Render functions
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function renderHistory() {
+            if (calc.history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">history</span>
+                        <p>No calculations yet</p>
+                    </div>
+                `;
+                clearHistoryBtn.style.display = 'none';
+                return;
+            }
+            clearHistoryBtn.style.display = 'block';
+            historyList.innerHTML = calc.history.map((entry, idx) => `
+                <div class="history-entry animate-fade-in" style="animation-delay:${idx * 30}ms">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <div class="expression">${entry.expression}</div>
+                            <div class="result">${entry.result}</div>
+                        </div>
+                        <div class="time">${entry.timestamp}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderConstants(targetGrid) {
+            targetGrid.innerHTML = CONSTANTS.map(c => `
+                <button class="constant-btn flex items-center gap-3" data-constant="${c.value}">
+                    <span class="symbol">${c.symbol}</span>
+                    <div>
+                        <div class="name">${c.name}</div>
+                        <div class="value">${c.value}</div>
+                    </div>
+                </button>
+            `).join('');
+
+            targetGrid.querySelectorAll('.constant-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.constant;
+                    calc.current = val;
+                    calc.shouldReset = false;
+                    calc.updateDisplay();
+                    closeAllPanels();
+                    flash(btn);
+                    playSound();
+                    showToast(`Inserted ${btn.querySelector('.name')?.textContent || 'constant'}`, 'check_circle');
+                });
+            });
+        }
+
+        function updateThemeUI(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            document.body.classList.toggle('light', !isDark);
+
+            themeBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === theme);
+            });
+
+            autoClearToggle.classList.toggle('active', calc.autoClear);
+            soundToggle.classList.toggle('active', calc.soundEnabled);
+
+            localStorage.setItem('novacalc_theme', theme);
+        }
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Panel controls
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function openPanel(name) {
+            closeAllPanels();
+            const panel = document.getElementById(name + 'Panel');
+            if (panel) {
+                panel.classList.add('open');
+                if (name === 'history') renderHistory();
+                if (name === 'constants') renderConstants(constantsGrid);
+                if (name === 'settings') {
+                    renderConstants(settingsConstantsGrid);
+                    // sync toggle states
+                    autoClearToggle.classList.toggle('active', calc.autoClear);
+                    soundToggle.classList.toggle('active', calc.soundEnabled);
+                }
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    el.classList.toggle('active', el.dataset.panel === name);
+                });
+            }
+        }
+
+        function closeAllPanels() {
+            document.querySelectorAll('.panel-overlay').forEach(p => p.classList.remove('open'));
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+        }
+
+        // Panel close buttons
+        document.querySelectorAll('.panel-close').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const panel = btn.closest('.panel-overlay');
+                if (panel) panel.classList.remove('open');
+                document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Click outside to close
+        document.querySelectorAll('.panel-overlay').forEach(panel => {
+            panel.addEventListener('click', (e) => {
+                if (e.target === panel) {
+                    panel.classList.remove('open');
+                    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+                    mobileNav.classList.add('hidden');
+                }
+            });
+        });
+
+        // Nav links
+        document.querySelectorAll('.nav-link[data-panel]').forEach(link => {
+            link.addEventListener('click', () => {
+                const panel = link.dataset.panel;
+                openPanel(panel);
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Settings icon (top right) opens settings with constants
+        document.getElementById('settingsIconBtn').addEventListener('click', () => {
+            openPanel('settings');
+        });
+
+        // Wallet icon shows toast
+        document.getElementById('walletBtn').addEventListener('click', () => {
+            showToast('💳 Wallet feature coming soon', 'account_balance_wallet');
+        });
+
+        // Mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Clear history
+        clearHistoryBtn.addEventListener('click', () => {
+            if (confirm('Clear all history?')) {
+                calc.clearHistory();
+                showToast('History cleared', 'delete');
+            }
+        });
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Settings controls
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Theme toggle
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.dataset.theme;
+                updateThemeUI(theme);
+                calc.saveState();
+                showToast(`Switched to ${theme} mode`, theme === 'dark' ? 'dark_mode' : 'light_mode');
+            });
+        });
+
+        // Auto-clear toggle
+        autoClearToggle.addEventListener('click', () => {
+            calc.autoClear = !calc.autoClear;
+            autoClearToggle.classList.toggle('active', calc.autoClear);
+            calc.saveState();
+            showToast(calc.autoClear ? 'Auto-clear ON' : 'Auto-clear OFF', 'check_circle');
+        });
+
+        // Sound toggle
+        soundToggle.addEventListener('click', () => {
+            calc.soundEnabled = !calc.soundEnabled;
+            soundToggle.classList.toggle('active', calc.soundEnabled);
+            calc.saveState();
+            showToast(calc.soundEnabled ? 'Sound ON' : 'Sound OFF', 'volume_up');
+            if (calc.soundEnabled) playSound();
+        });
+
+        // Load theme from localStorage
+        const savedTheme = localStorage.getItem('novacalc_theme') || 'dark';
+        updateThemeUI(savedTheme);
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Sound (simple beep using Web Audio)
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        let audioCtx = null;
+
+        function playSound() {
+            if (!calc.soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.value = 800;
+                osc.type = 'sine';
+                gain.gain.value = 0.08;
+                osc.start();
+                setTimeout(() => {
+                    osc.stop();
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+                }, 40);
+            } catch (e) { /* silent fail */ }
+        }
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Ripple + flash feedback
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        function addRipple(e) {
+            const el = e.currentTarget;
+            const rect = el.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            const size = Math.min(rect.width, rect.height) * 0.5;
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (x - size / 2) + 'px';
+            ripple.style.top = (y - size / 2) + 'px';
+            el.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 500);
+        }
+
+        function flash(el) {
+            if (!el) return;
+            el.style.transition = 'box-shadow 0.1s ease';
+            el.style.boxShadow = '0 0 30px rgba(0,240,255,0.4)';
+            setTimeout(() => {
+                el.style.boxShadow = '';
+            }, 150);
+        }
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Event listeners – calculator
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        numBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                calc.appendNumber(btn.dataset.number);
+                calc.updateDisplay();
+                flash(btn);
+                addRipple(e);
+                playSound();
+            });
+        });
+
+        opBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                calc.chooseOperation(btn.dataset.operator);
+                calc.updateDisplay();
+                flash(btn);
+                addRipple(e);
+                playSound();
+            });
+        });
+
+        eqBtn.addEventListener('click', (e) => {
+            calc.compute();
+            calc.updateDisplay();
+            flash(eqBtn);
+            addRipple(e);
+            playSound();
+            if (historyPanel.classList.contains('open')) renderHistory();
+        });
+
+        clearBtn.addEventListener('click', (e) => {
+            calc.clear();
+            calc.updateDisplay();
+            flash(clearBtn);
+            addRipple(e);
+            playSound();
+        });
+
+        delBtn.addEventListener('click', (e) => {
+            calc.delete();
+            calc.updateDisplay();
+            flash(delBtn);
+            addRipple(e);
+            playSound();
+        });
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Keyboard support
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        document.addEventListener('keydown', (e) => {
+            const key = e.key;
+            let target = null;
+
+            // Close panels with Escape (if any open)
+            if (key === 'Escape') {
+                const anyOpen = document.querySelector('.panel-overlay.open');
+                if (anyOpen) {
+                    closeAllPanels();
+                    mobileNav.classList.add('hidden');
+                    e.preventDefault();
+                    return;
+                }
+                calc.clear();
+                calc.updateDisplay();
+                target = clearBtn;
+                e.preventDefault();
+            } else if (/^[0-9.]$/.test(key)) {
+                e.preventDefault();
+                calc.appendNumber(key);
+                target = Array.from(numBtns).find(b => b.dataset.number === key);
+            } else if (['+', '-', '*', '/'].includes(key)) {
+                e.preventDefault();
+                const map = { '/': '÷', '*': '×', '-': '−', '+': '+' };
+                const disp = map[key] || key;
+                calc.chooseOperation(disp);
+                target = Array.from(opBtns).find(b => b.dataset.operator === disp);
+            } else if (key === '=' || key === 'Enter') {
+                e.preventDefault();
+                calc.compute();
+                target = eqBtn;
+                if (historyPanel.classList.contains('open')) renderHistory();
+            } else if (key === 'Backspace') {
+                e.preventDefault();
+                calc.delete();
+                target = delBtn;
+            }
+
+            calc.updateDisplay();
+            if (target) {
+                flash(target);
+                target.style.transform = 'scale(0.93)';
+                setTimeout(() => target.style.transform = '', 120);
+                playSound();
+            }
+        });
+
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        //  Init
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        calc.updateDisplay();
+        renderHistory();
+        renderConstants(constantsGrid);
+        renderConstants(settingsConstantsGrid);
+
+        // Patch compute to re-render history and settings constants
+        const origCompute = calc.compute.bind(calc);
+        calc.compute = function() {
+            origCompute();
+            if (historyPanel.classList.contains('open')) renderHistory();
+            this.updateDisplay();
+        };
+
+        console.log('✅ NovaCalc v2.1 – Premium Calculator with Dark/Light mode, History, Constants, Settings, and Wallet coming soon.');
+    </script>
+
+</body>
+</html>
